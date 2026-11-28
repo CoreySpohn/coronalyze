@@ -9,7 +9,7 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 from hwoutils import constants
-from hwoutils.grids import Frame, Image, Measure, PixelGrid, SkyOrientation
+from optixstuff.grids import Frame, Image, Measure, PixelGrid, SkyOrientation
 
 from coronalyze.interfaces.coronagraphoto import (
     analyze_observation,
@@ -62,7 +62,7 @@ class TestGetFWHM:
         """Fails if nm, radians, arcsec or the Frame diameter are misread.
 
         Basis: typed SI/angle constants with parity checks; 8 float32 eps
-        bounds conversion rounding. The grid and primary Frames differ.
+        bounds conversion rounding. The grid and pupil Frames differ.
         """
         nm_to_m = 1e-9
         radians_to_arcsec = 180.0 * 3600.0 / math.pi

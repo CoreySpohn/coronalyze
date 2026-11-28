@@ -8,10 +8,10 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from hwoutils.grids import Frame, Image, Measure, PixelGrid, SkyOrientation
-from hwoutils.spectral import Band
 from optixstuff import MultiBandCoronagraph, SourcePSFs
 from optixstuff.coronagraph import AbstractTableCoronagraph
+from optixstuff.grids import Frame, Image, Measure, PixelGrid, SkyOrientation
+from optixstuff.spectral import Band
 from yippy import Coronagraph, open_yip, yip_info
 
 from coronalyze.core.detection.estimator import DetectionEstimator
@@ -35,6 +35,7 @@ class SyntheticCoronagraph(AbstractTableCoronagraph):
 
     bandpass: Band
     outer_working_angle_lod: None = None
+    band_averaged: bool = True
 
     @property
     def sky_trans(self):

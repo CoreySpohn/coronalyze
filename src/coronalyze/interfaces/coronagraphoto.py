@@ -1,7 +1,7 @@
 """Adapters for coronagraphoto electron Images on shared detector grids."""
 
 import jax.numpy as jnp
-from hwoutils.grids import Frame, Image, Measure, PixelGrid
+from optixstuff.grids import Frame, Image, Measure, PixelGrid
 
 from coronalyze.core.detection.estimator import DetectionEstimator
 
@@ -26,7 +26,7 @@ def extract_image(detector_readout: Image) -> jnp.ndarray:
 def get_fwhm(grid: PixelGrid, frame: Frame, wavelength_nm: float) -> float:
     """Return one lambda/D in pixels on an axis-aligned isotropic grid.
 
-    frame is supplied by the caller from the primary's diameter convention.
+    frame is supplied by the caller from the pupil's diameter convention.
     A lod grid's own Frame defines its reference angular sampling.
     """
     if grid.unit == "arcsec":
@@ -65,7 +65,7 @@ def analyze_observation(
 
     planet_pos is (y, x) in this image's pixel coordinates, as returned by
     sky_offset_to_position. The grid supplies the reference-aperture center;
-    frame supplies the primary diameter for one lambda/D at wavelength_nm.
+    frame supplies the pupil diameter for one lambda/D at wavelength_nm.
     """
     fwhm = get_fwhm(image.grid, frame, wavelength_nm)
     estimator = DetectionEstimator.mawet(fwhm, max_apertures=max_apertures)

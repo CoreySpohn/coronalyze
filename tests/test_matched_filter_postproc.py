@@ -8,8 +8,8 @@ import jax.random as jr
 import numpy as np
 from hwoutils.constants import J2000_JD
 from hwoutils.epoch import Epoch
-from hwoutils.grids import PixelGrid
-from hwoutils.spectral import Band
+from optixstuff.grids import PixelGrid
+from optixstuff.spectral import Band
 
 from coronalyze import ApertureSampler, DetectionEstimator, TwoSampleTTest
 from coronalyze.contracts import DetectionStats, FrameSet

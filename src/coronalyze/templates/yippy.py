@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import equinox as eqx
 import jax.numpy as jnp
-from hwoutils.grids import PixelGrid
+from optixstuff.grids import PixelGrid
 
 from coronalyze.core.detection.patches import extract_patch
 from coronalyze.templates.base import AbstractTemplateProvider
@@ -55,7 +55,7 @@ class YippyTemplateProvider(AbstractTemplateProvider):
         order selects nearest (0), linear (1), or cubic (3) stamp extraction.
         The source Image declares the reconstruction used for resampling.
         """
-        band = coronagraph.band(wavelength_nm)
+        band = coronagraph.coronagraph_at(wavelength_nm)
         if not isinstance(band, AbstractImagingCoronagraph):
             raise TypeError("PSF templates require an AbstractImagingCoronagraph")
         source_grid = band.at_wavelength(wavelength_nm).source_grid

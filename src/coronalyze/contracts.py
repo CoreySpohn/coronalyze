@@ -16,8 +16,8 @@ Conventions:
 import equinox as eqx
 import jax.numpy as jnp
 from hwoutils.epoch import Epoch
-from hwoutils.grids import PixelGrid
-from hwoutils.spectral import Band
+from optixstuff.grids import PixelGrid
+from optixstuff.spectral import Band
 
 
 def _asarray(value):
