@@ -8,6 +8,12 @@
 
 ---
 
+> **Archived.** coronalyze is no longer maintained and will not receive further releases.
+> Its post-processing and detection tools (matched filters, SNR estimation, KLIP, calibration
+> and the `FrameSet` / `DetectionStats` types) now live in
+> [`photomancy.postproc`](https://github.com/CoreySpohn/photomancy). New code should import
+> from there.
+
 # coronalyze
 
 **coronalyze** is a JAX-based Python library for post-processing coronagraphic direct imaging data. It is designed as a companion to **[coronagraphoto](https://github.com/CoreySpohn/coronagraphoto)**, providing analysis tools for simulated and (maybe) real coronagraphic observations.
