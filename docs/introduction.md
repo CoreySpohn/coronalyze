@@ -169,12 +169,12 @@ annular noise estimation with the same call signature.
 
 The interface accepts the `Image` returned by `coronagraphoto.observe`.
 Its grid carries the sampling and orientation; the caller supplies a `Frame`
-from the primary to define lambda/D. Core routines continue to take arrays.
+from the telescope pupil to define lambda/D. Core routines continue to take arrays.
 
 ```python notest
 from coronalyze.interfaces import analyze_observation, get_fwhm, sky_offset_to_position
 
-frame = optical_path.primary.frame(wavelength_nm, convention="circumscribed")
+frame = observatory.telescope.pupil.frame(wavelength_nm, convention="circumscribed")
 position_yx = sky_offset_to_position(observed, east_arcsec=0.2, north_arcsec=0.1)
 fwhm_px = get_fwhm(observed.grid, frame, wavelength_nm)
 snr_value = analyze_observation(observed, position_yx, wavelength_nm, frame)
